@@ -131,10 +131,3 @@ Checks run sequentially; this version targets a small local fleet. The 80% limit
 uses max_connections and does not model reserved connection slots. Query duration
 is a snapshot of active queries, not historical slow-query analysis. The monitor
 connection itself is included in connection usage. There is no automatic log analysis.
-
-## AI-assisted development
-
-AI assisted with the initial implementation and tests. The applicant should review
-the SQL, run the failure scenarios, and record their own findings in
-`docs/learning-notes.md` before presenting this project. CI configuration exists;
-a successful GitHub Actions run requires publishing the repository.
