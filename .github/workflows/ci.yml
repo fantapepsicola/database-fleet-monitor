@@ -1,0 +1,22 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: pytest -q
+      - run: docker compose up -d --wait
+      - name: Set up reporting schema
+        run: docker compose exec -T db-a psql -v ON_ERROR_STOP=1 -U demo -d fleet < sql/reporting.sql
+      - name: Database failure, recovery, and SQL integration tests
+        run: |
+          source scripts/demo-env.sh
+          FLEET_INTEGRATION=1 pytest -q -m integration
+      - name: Stop demo services
+        if: always()
+        run: docker compose down -v

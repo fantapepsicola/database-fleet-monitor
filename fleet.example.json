@@ -1,0 +1,7 @@
+{
+  "instances": [
+    {"name": "db-a", "dsn_env": "FLEET_DB_A", "owner": "platform"},
+    {"name": "db-b", "dsn_env": "FLEET_DB_B", "owner": "payments"},
+    {"name": "db-c", "dsn_env": "FLEET_DB_C", "owner": "analytics"}
+  ]
+}

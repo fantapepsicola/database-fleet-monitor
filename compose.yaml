@@ -1,0 +1,24 @@
+x-database: &database
+  image: postgres:17
+  environment:
+    POSTGRES_USER: demo
+    POSTGRES_PASSWORD: local-demo-only
+    POSTGRES_DB: fleet
+  volumes:
+    - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U demo -d fleet"]
+    interval: 2s
+    timeout: 3s
+    retries: 20
+
+services:
+  db-a:
+    <<: *database
+    ports: ["127.0.0.1:55431:5432"]
+  db-b:
+    <<: *database
+    ports: ["127.0.0.1:55432:5432"]
+  db-c:
+    <<: *database
+    ports: ["127.0.0.1:55433:5432"]
